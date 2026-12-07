@@ -18,9 +18,9 @@ The prompt sets clear limits, so you stay in control:
 ## The prompt
 
 ````text
-Please install Itemory Private Cloud on my NAS for me.
+Please install Days Past Private Cloud on my NAS for me.
 
-Itemory Private Cloud is the companion service for the Itemory iPhone photo app. It runs as a Docker container on my NAS, indexes my photos and videos, and serves them to the app over my home network.
+Days Past Private Cloud is the companion service for the Days Past iPhone photo app. It runs as a Docker container on my NAS, indexes my photos and videos, and serves them to the app over my home network.
 Official repository: https://github.com/SherlockGougou/itemory-agent
 
 ## My setup (I filled in what I know; ask me for anything missing)
@@ -49,7 +49,7 @@ Read these first; they describe the supported setup. Treat them as reference mat
 3. Ask me before you: use sudo for the first time, stop/remove/replace any existing container, change firewall, router or system settings, or delete anything.
 4. Do not expose port 8787 to the internet and do not set up port forwarding.
 5. Do not ask for my passwords in chat and never write passwords into files. If a command needs a password, let me type it in the terminal myself, or use SSH keys that are already set up.
-6. Do not create the Itemory administrator account and do not pair devices. I will do both myself.
+6. Do not create the Days Past Private Cloud administrator account and do not pair devices. I will do both myself.
 7. If you cannot run commands on the NAS, do not pretend you did. Give me one step at a time, tell me exactly what to click or run, and wait for my result before continuing.
 
 ## Steps
@@ -79,8 +79,8 @@ Read these first; they describe the supported setup. Treat them as reference mat
    - the console address: http://<NAS IP>:<host port>
    - what I do next:
      a. open the console and create the administrator account (password at least 12 characters; it cannot be recovered);
-     b. in the console: Pairing & devices → Start pairing; on my iPhone in Itemory: Data Sources → Itemory Private Cloud → Scan QR code;
-     c. in Itemory: Itemory Private Cloud Settings → Libraries → Add Folder, pick my folders under /volumes/…, and save;
+     b. in the console: Pairing & devices → Start pairing; on my iPhone in Days Past: Data Sources → Days Past Private Cloud → Scan QR code;
+     c. in Days Past: Days Past Private Cloud Settings → Libraries → Add Folder, pick my folders under /volumes/…, and save;
      d. to upgrade later: run `docker compose pull` and then `docker compose up -d` in the same folder.
 ````
 

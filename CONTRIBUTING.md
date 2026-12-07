@@ -45,7 +45,7 @@ make web-check
 
 ## Guidelines
 
-- **Compatibility**: the Itemory app depends on `/api/v1`. Add fields and endpoints instead of changing or removing existing ones.
+- **Compatibility**: the Days Past app depends on `/api/v1`. Add fields and endpoints instead of changing or removing existing ones.
 - **Formatting**: run `gofmt`; CI rejects unformatted Go code.
 - **Tests**: put Go tests next to the code as `*_test.go`, and cover the behaviour you change.
 - **Console text**: every string in `internal/api/web/src/lib/i18n.json` exists in five languages (`zh-Hans`, `zh-Hant`, `en`, `ja`, `ko`). Add all five when you add a string.

@@ -43,7 +43,7 @@ python3 scripts/publish_oss_images.py --version 0.5.0 --output .agent-temp/oss-0
 1. 确认 Docker 服务端架构：Intel/AMD、`x86_64` 对应 amd64；64 位 ARM、`aarch64` 对应 arm64。
 2. 从官网安装页下载对应架构的通用 ZIP 并解压。用 NAS 的本地镜像导入功能，或执行 `docker image load -i itemory-agent-<版本>-<架构>.tar.gz`。若 GUI 只接受 `.tar`，先解压 gzip。不要使用 `docker import`。
 3. 从包内 `compose/` 选择系统模板：`ugreen.yml`、`synology.yml`、`fnos.yml`、`qnap.yml`、`unraid.yml`、`truenas.yml`、`omv.yml`、`zspace.yml` 或 `generic.yml`。核对实际照片与数据目录、`uid:gid` 和端口；保留固定镜像版本与 `pull_policy: never`。按对应系统教程创建项目；CLI 可用 `docker compose -f compose/<系统>.yml up -d --pull never`。
-4. 打开 `http://<NAS局域网IP>:8787`，创建管理员并用 Itemory 扫码配对。新安装照片默认只读，不用开启特权模式。
+4. 打开 `http://<NAS局域网IP>:8787`，创建管理员并用往昔扫码配对。新安装照片默认只读，不用开启特权模式。
 
 已有安装优先使用[自动升级](online-install.zh-CN.md)，先备份 `/data` 并保留原挂载和配对；不要直接用新安装模板覆盖原配置。
 

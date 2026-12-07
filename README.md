@@ -1,4 +1,4 @@
-# Itemory Private Cloud
+# Days Past Private Cloud
 
 **English** | [简体中文](README.zh-CN.md)
 
@@ -9,7 +9,7 @@ All supported systems default to the public Tencent Cloud registry. GHCR remains
 [![ci](https://github.com/SherlockGougou/itemory-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/SherlockGougou/itemory-agent/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Itemory Private Cloud is an optional self-hosted service for the **Itemory** photo app on iPhone. You run it on your own private cloud device, NAS, or any computer with Docker. It indexes the photos and videos in the folders you choose, prepares thumbnails ahead of time, and serves them to the app over your home network.
+Days Past Private Cloud is an optional self-hosted service for the **Days Past** photo app on iPhone. You run it on your own private cloud device, NAS, or any computer with Docker. It indexes the photos and videos in the folders you choose, prepares thumbnails ahead of time, and serves them to the app over your home network.
 
 Your photos never leave your NAS, and there is no cloud account involved. The agent treats your photo
 folders as read-only by default: it indexes them and never changes them unless you enable deleting
@@ -22,9 +22,9 @@ folders as read-only by default: it indexes them and never changes them unless y
 
 ## Do I need it?
 
-The Itemory app can already read a NAS directly through a shared folder (SMB or WebDAV). The agent is worth installing when that feels slow.
+The Days Past app can already read a NAS directly through a shared folder (SMB or WebDAV). The agent is worth installing when that feels slow.
 
-| | Shared folder (SMB / WebDAV) | Itemory Private Cloud |
+| | Shared folder (SMB / WebDAV) | Days Past Private Cloud |
 | --- | --- | --- |
 | Setup | Nothing to install on the NAS | Run one Docker container |
 | Browsing speed | The app has to fetch and scan files itself | Index and thumbnails are prepared on the NAS in advance |
@@ -35,15 +35,15 @@ The Itemory app can already read a NAS directly through a shared folder (SMB or 
 
 - A NAS or computer that can run **Docker containers with Docker Compose**. This covers Synology (Container Manager), QNAP (Container Station), TrueNAS SCALE, Unraid, fnOS, OpenMediaVault and most Linux machines. Both `amd64` (Intel/AMD) and `arm64` (ARM) are supported.
 - The folder where your photos and videos are stored on that NAS.
-- An iPhone with the Itemory app. Private cloud data sources are part of Itemory Pro and are included in the free trial.
+- An iPhone with the Days Past app. Private cloud data sources are part of Days Past Pro and are included in the free trial.
 - The iPhone and the NAS on the same network (usually the same Wi-Fi).
 
 ## Quick start
 
 1. **Create the container** from the ready-made template for your NAS in [`deploy/compose/`](deploy/compose), after changing the photo folder path.
 2. **Open the web console** at `http://<your-NAS-IP>:8787` and create an administrator account.
-3. **Pair your iPhone**: in the console open *Pairing & devices* → *Start pairing*, then in the app go to *Data Sources* → *Itemory Private Cloud* → *Scan QR code*.
-4. **Choose folders**: in the app open *Itemory Private Cloud Settings* → *Libraries* → *Add Folder*, then save. The first scan starts right away.
+3. **Pair your iPhone**: in the console open *Pairing & devices* → *Start pairing*, then in the app go to *Data Sources* → *Days Past Private Cloud* → *Scan QR code*.
+4. **Choose folders**: in the app open *Days Past Private Cloud Settings* → *Libraries* → *Add Folder*, then save. The first scan starts right away.
 
 Never used Docker on your NAS before? Follow the [installation guide](docs/installation.md). It walks through every step, including how to find your folder paths.
 
@@ -65,9 +65,9 @@ Prefer to hand the setup to an AI agent? See [Deploy with an AI agent](docs/depl
 
 ```mermaid
 flowchart LR
-  Photos["Photo folders on your NAS<br/>(read-only by default)"] --> Agent["Itemory Private Cloud container<br/>index · thumbnails · API"]
+  Photos["Photo folders on your NAS<br/>(read-only by default)"] --> Agent["Days Past Private Cloud container<br/>index · thumbnails · API"]
   Agent --> Data[("Data folder<br/>index, settings, cache")]
-  Agent -- "HTTP API on port 8787" --> App["Itemory app on iPhone"]
+  Agent -- "HTTP API on port 8787" --> App["Days Past app on iPhone"]
   Admin["You, in a web browser"] -- "web console" --> Agent
 ```
 

@@ -30,7 +30,7 @@ Versioned objects under `versions/<version>/` cannot be overwritten; retries acc
 1. Check the Docker server architecture: Intel/AMD or x86_64 means amd64; 64-bit ARM or aarch64 means arm64.
 2. Download the matching universal ZIP from the website and extract it. Import its image using the NAS local-image UI or `docker image load -i itemory-agent-<version>-<arch>.tar.gz`. If the GUI requires `.tar`, decompress gzip first. Do not use `docker import`.
 3. Select `compose/ugreen.yml`, `synology.yml`, `fnos.yml`, `qnap.yml`, `unraid.yml`, `truenas.yml`, `omv.yml`, `zspace.yml` or `generic.yml`. Check actual photo/data paths, uid:gid and ports. Keep the pinned version and `pull_policy: never`. Create a project following the system guide, or run `docker compose -f compose/<system>.yml up -d --pull never`.
-4. Open `http://<NAS-IP>:8787`, create an administrator and pair Itemory. New photo mounts are read-only. Privileged mode is unnecessary.
+4. Open `http://<NAS-IP>:8787`, create an administrator and pair Days Past. New photo mounts are read-only. Privileged mode is unnecessary.
 
 For existing installations, prefer the [automatic upgrade](online-install.md), which backs up `/data` and preserves configuration and pairing. Do not overwrite existing configuration with the fresh-install template.
 

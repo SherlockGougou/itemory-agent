@@ -27,7 +27,7 @@ Make sure you have:
 - [ ] A NAS or computer that supports **Docker Compose** (see the list in [Step 4](#step-4-create-the-container)). Container support can depend on the model, so check your vendor's compatibility list if you are unsure.
 - [ ] Administrator access to that NAS.
 - [ ] The NAS's IP address on your home network, for example `192.168.1.20`. You can usually find it in the NAS settings or in your router's list of connected devices.
-- [ ] The Itemory app on your iPhone, connected to the same Wi-Fi as the NAS.
+- [ ] The Days Past app on your iPhone, connected to the same Wi-Fi as the NAS.
 
 ## Step 1: Find your photo folder
 
@@ -157,7 +157,7 @@ The first visit asks you to **set up the administrator**. Choose a username (3�
 ## Step 6: Pair your iPhone
 
 1. In the web console, open **Pairing & devices** and click **Start pairing**. A QR code appears. It is valid for 5 minutes and works only once.
-2. On the iPhone, open Itemory and go to **Data Sources → Itemory Private Cloud → Scan QR code**.
+2. On the iPhone, open Days Past and go to **Data Sources → Days Past Private Cloud → Scan QR code**.
 3. Point the camera at the QR code. The app confirms when pairing is complete.
 
 To pair another iPhone, click **Start pairing** again for a new code.
@@ -166,14 +166,14 @@ To pair another iPhone, click **Start pairing** again for a new code.
 
 A freshly paired agent has no libraries yet. In the app:
 
-1. Open **Itemory Private Cloud Settings → Libraries → Add Folder**.
+1. Open **Days Past Private Cloud Settings → Libraries → Add Folder**.
 2. Pick a folder that contains your photos and videos. The list shows what you mounted in step 4, under `/volumes/…`:
    - **Use Volume Root** indexes everything in that mount.
    - The folders listed below it are subfolders in which the agent found photos or videos. Pick one to index only that folder.
    - A folder that isn't listed can be typed in under **Enter Path Manually**, for example `/volumes/volume1/photo/2024`. Use the path *inside* the container, not the NAS path.
 3. Repeat for every folder you want, then save. The agent starts indexing immediately.
 
-The first scan can take from a few minutes to several hours, depending on how many files you have and how fast the NAS is. Its progress is shown in the app's *Itemory Private Cloud Settings* and on the console's **Overview** page. You can already browse in the app while it runs; a day appears once its photos are indexed.
+The first scan can take from a few minutes to several hours, depending on how many files you have and how fast the NAS is. Its progress is shown in the app's *Days Past Private Cloud Settings* and on the console's **Overview** page. You can already browse in the app while it runs; a day appears once its photos are indexed.
 
 When a scan finishes, the agent prepares thumbnails in the background, newest photos first, up to the **Nightly thumbnail limit** (5,000 with the default preset) per scan. A photo whose thumbnail isn't ready yet still opens normally: its thumbnail is made the moment the app asks for it, which takes a little longer the first time. See [Background thumbnails](configuration.md#background-thumbnails).
 

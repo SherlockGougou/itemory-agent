@@ -2,7 +2,7 @@
 
 **English** | [简体中文](configuration.zh-CN.md)
 
-Most settings are changed from the Itemory app under **Itemory Private Cloud Settings**. The compose template only controls how the container itself runs.
+Most settings are changed from the Days Past app under **Days Past Private Cloud Settings**. The compose template only controls how the container itself runs.
 
 - [Template options](#template-options)
 - [Performance presets](#performance-presets)
@@ -42,7 +42,7 @@ Two more environment variables exist for advanced setups. The image already sets
 
 ## Performance presets
 
-A preset sets several resource limits at once. Pick the initial one with `ITEMORY_PRESET`; afterwards, change it in the app under **Itemory Private Cloud Settings → Resource Preset**.
+A preset sets several resource limits at once. Pick the initial one with `ITEMORY_PRESET`; afterwards, change it in the app under **Days Past Private Cloud Settings → Resource Preset**.
 
 | Preset | Parallel jobs | Thumbnail size | Thumbnail cache | Nightly thumbnail limit |
 | --- | --- | --- | --- | --- |
@@ -101,7 +101,7 @@ With no `cpus` set there is no hard CPU ceiling. How much CPU the agent uses is 
 - it can't exceed the CPU cores of this machine, or Docker refuses to create the container;
 - on a single-core machine the only valid value is `"1"`.
 
-To speed up the first scan, `cpus` is not the knob to turn: switch the [performance preset](#performance-presets) to `performance` under **Itemory Private Cloud Settings → Resource Preset** in the app (or **Resource Preset** in the web console) and switch back afterwards. Before the very first start, a new installation can also set `ITEMORY_PRESET` to `performance` in the template.
+To speed up the first scan, `cpus` is not the knob to turn: switch the [performance preset](#performance-presets) to `performance` under **Days Past Private Cloud Settings → Resource Preset** in the app (or **Resource Preset** in the web console) and switch back afterwards. Before the very first start, a new installation can also set `ITEMORY_PRESET` to `performance` in the template.
 
 ## Deleting photos
 
@@ -152,7 +152,7 @@ For deleting a whole day, the app requires a complete day list. The health respo
 
 ## Settings in the app
 
-These are changed in the Itemory app under **Itemory Private Cloud Settings** and take effect immediately:
+These are changed in the Days Past app under **Days Past Private Cloud Settings** and take effect immediately:
 
 | Setting | What it does |
 | --- | --- |

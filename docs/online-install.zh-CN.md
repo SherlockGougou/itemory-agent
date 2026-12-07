@@ -22,7 +22,7 @@ curl -fsSL https://itemory.gouqinglin.com/install.sh | bash
 
 脚本默认从腾讯云公开镜像仓库 `ccr.ccs.tencentyun.com/itemory/itemory-agent:1` 拉取与 Docker 服务端架构匹配的镜像，固定到该仓库的不可变 RepoDigest。无需用户登录，适用于所有支持的 NAS 与 Linux 系统。海外可用 `--source ghcr`；Registry 不可用时可显式使用 `--source oss`，从 OSS 下载镜像包、核对大小与 SHA-256、导入并检查平台和官方来源标记，再固定到本地 Image ID。来源失败会明确退出，不静默切换。见 [腾讯云镜像发布](tcr-distribution.zh-CN.md)和 [OSS 通用离线安装](oss-distribution.zh-CN.md)。
 
-Compose JSON 写入 `<安装目录>/.itemory-online/<时间-id>/compose.json`，启动时禁止联网拉取，再检查健康状态。打开输出的管理网页地址，创建管理员账号，在 Itemory 中扫码配对并添加媒体库。容器内照片路径为 `/volumes/photos1`、`/volumes/photos2` 等。脚本不创建账号或配对信息，不修改防火墙或路由器；请仅向可信局域网提供访问。
+Compose JSON 写入 `<安装目录>/.itemory-online/<时间-id>/compose.json`，启动时禁止联网拉取，再检查健康状态。打开输出的管理网页地址，创建管理员账号，在往昔中扫码配对并添加媒体库。容器内照片路径为 `/volumes/photos1`、`/volumes/photos2` 等。脚本不创建账号或配对信息，不修改防火墙或路由器；请仅向可信局域网提供访问。
 
 仅 `--source oss` 使用镜像包缓存，默认缓存在执行账号的 `~/.cache/itemory-agent/downloads/`，可用 `--download-dir <绝对路径>` 更改；请保留下载与 Docker 导入所需磁盘空间，不选择照片或服务数据目录。缓存命中后仍核对 SHA-256，不自动删除镜像或缓存。下载有连接、低速和总时长限制，失败会明确退出，不会静默改用 GHCR。
 
@@ -71,7 +71,7 @@ Docker 返回错误时，提示里会列出对应这段报文的常见原因，�
 
 脚本识别官方镜像容器，包括既有 Compose 模板创建的容器，从 Docker labels 取得原配置文件、项目名和工作目录。原文件必须仍存在，解析后的配置 hash 必须与容器一致。配置缺失、配置发生变化、数据布局不支持或检测到多个安装时，**停服前就会退出**。Compose 自身升级也可能改变 hash，需要用原 Compose 版本核对并同步配置与运行状态后再重试。
 
-通过旧版 `docker run` 或本地标签创建的 Itemory 容器没有 Compose 配置，安装器不会直接把它当成普通升级。脚本会先显示容器名、镜像、`/data` 和照片挂载、运行用户、端口和资源限制，并说明它无法直接接管；然后让用户选择：
+通过旧版 `docker run` 或本地标签创建的 itemory-agent 容器没有 Compose 配置，安装器不会直接把它当成普通升级。脚本会先显示容器名、镜像、`/data` 和照片挂载、运行用户、端口和资源限制，并说明它无法直接接管；然后让用户选择：
 
 - `1. 迁移并继续`：停止旧容器，完整备份 `/data`，把旧容器改名为 `itemory-agent-before-migration-<时间>` 保留，再按检测到的挂载、用户、环境变量、端口和资源限制生成 Compose 配置，启动官方镜像并核对健康状态、管理员、`serverId` 和配对。照片不会删除，迁移前不会修改现有服务。
 - `2. 退出`：立即退出，旧容器继续运行，不做任何修改。

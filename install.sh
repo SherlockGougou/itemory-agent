@@ -127,7 +127,7 @@ class Logger:
         self.handle = None
 
     def banner(self):
-        print("Itemory 私有云安装器 " + INSTALLER_VERSION, flush=True)
+        print("往昔私有云安装器 " + INSTALLER_VERSION, flush=True)
         print("  每个步骤都会写入日志；如果失败，脚本会打印日志路径和复制命令。", flush=True)
         if self.path:
             print("  日志文件：" + str(self.path), flush=True)
@@ -873,7 +873,7 @@ def choose_legacy_migration(args, container, model):
         LOG.write("INFO", "用户通过 --migrate-existing 选择迁移")
         return
     if args.yes:
-        raise UserCancelled("检测到旧式 Itemory 安装。--yes 不会自动迁移正在使用的服务；"
+        raise UserCancelled("检测到旧式 itemory-agent 安装。--yes 不会自动迁移正在使用的服务；"
                             "请交互运行并选择“迁移并继续”，或显式加 --migrate-existing。未进行变更。")
 
     LOG.section("请选择")
@@ -882,7 +882,7 @@ def choose_legacy_migration(args, container, model):
     if answer == "migrate":
         LOG.write("INFO", "用户选择迁移旧安装")
         return
-    raise UserCancelled("已退出，现有 Itemory 服务未做任何修改。")
+    raise UserCancelled("已退出，现有 itemory-agent 服务未做任何修改。")
 
 
 def fresh_configuration(args, image):
@@ -932,7 +932,7 @@ def fresh_configuration(args, image):
     # 写 1 又会让多核机器慢十几倍。资源占用由 ITEMORY_PRESET 的并发数控制。
     LOG.info("资源占用：" + "balanced 预设（并发 2），内存 2 GiB；时区：" + timezone)
     LOG.info("不设置 CPU 硬上限：需要限速时可在配置里加 cpus，但不能超过这台机器核数")
-    confirm(args, "将创建安装目录并启动 Itemory 私有云；不会修改照片目录权限。")
+    confirm(args, "将创建安装目录并启动往昔私有云；不会修改照片目录权限。")
     new_root = not root.exists()
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
     data = root / "data"
@@ -975,7 +975,7 @@ def find_existing(name):
     if len(matches) > 1:
         raise InstallError("检测到多个安装，请用 --container 指定目标容器名。")
     if matches and not (official_container(matches[0]) or legacy_itemory_container(matches[0])):
-        raise InstallError("目标容器不是 Itemory 安装：镜像为 " + str(matches[0].get("Config", {}).get("Image"))
+        raise InstallError("目标容器不是 itemory-agent 安装：镜像为 " + str(matches[0].get("Config", {}).get("Image"))
                            + "。未进行变更。")
     return matches[0] if matches else None
 
@@ -988,7 +988,7 @@ def compose_managed(container):
 
 
 def legacy_itemory_container(container):
-    """识别早期用 docker run 或本地标签创建的 Itemory 容器。"""
+    """识别早期用 docker run 或本地标签创建的 itemory-agent 容器。"""
     reference = str((container.get("Config") or {}).get("Image") or "")
     image_name = reference.split("@", 1)[0].rsplit("/", 1)[-1].split(":", 1)[0]
     return image_name == "itemory-agent"
@@ -1097,7 +1097,7 @@ def save_log_copy(directory):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Itemory 私有云在线安装与升级（Bash + Python 3.9+ + Docker Compose V2）")
+    parser = argparse.ArgumentParser(description="往昔私有云在线安装与升级（Bash + Python 3.9+ + Docker Compose V2）")
     parser.add_argument("--version", default="1", help="默认使用稳定通道 1；也可指定完整版本号")
     parser.add_argument("--source", choices=("tcr", "ghcr", "oss"), default="tcr", help="默认使用腾讯云国内镜像；ghcr 为海外镜像，oss 为离线包下载")
     parser.add_argument("--download-base", default=DEFAULT_DOWNLOAD_BASE, help="OSS 发布目录的 HTTPS 地址")
@@ -1110,7 +1110,7 @@ def main():
     parser.add_argument("--container")
     parser.add_argument("--yes", action="store_true")
     parser.add_argument("--migrate-existing", action="store_true",
-                        help="非交互确认：把检测到的旧式 Itemory 容器迁移为 Compose 管理")
+                        help="非交互确认：把检测到的旧式 itemory-agent 容器迁移为 Compose 管理")
     parser.add_argument("--log-file", help="安装日志的绝对路径；默认写到 ~/.cache/itemory-agent/logs/")
     parser.add_argument("--debug", action="store_true", help="在屏幕上显示更详细的步骤和命令输出")
     args = parser.parse_args()
@@ -1291,7 +1291,7 @@ def execute(args):
         for url in management_urls(ports):
             LOG.info("管理网页：" + url)
         if not existing:
-            LOG.info("请打开管理网页创建管理员账号，然后在 Itemory 中扫码配对并添加媒体库。")
+            LOG.info("请打开管理网页创建管理员账号，然后在往昔中扫码配对并添加媒体库。")
         else:
             LOG.info("无需重新配对；备份包含凭据，请妥善保管。")
         LOG.info("总用时：" + str(int(time.monotonic() - started)) + " 秒")

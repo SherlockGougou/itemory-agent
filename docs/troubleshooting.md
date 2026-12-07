@@ -79,7 +79,7 @@ Open the console again and set up a new administrator. Paired iPhones, libraries
 
 - **The code expired or was already used.** A code is valid for 5 minutes and works once. Click **Generate new** in the console.
 - **The console was opened through `localhost`.** The QR code then contains an address the iPhone can't reach. Open the console through the NAS's IP address, or type that address into **Address in QR code** on the pairing page, and generate a new code.
-- **The camera is blocked.** Allow camera access for Itemory in the iPhone's Settings.
+- **The camera is blocked.** Allow camera access for Days Past in the iPhone's Settings.
 
 ## The app can't connect after pairing
 
@@ -89,7 +89,7 @@ Open the console again and set up a new administrator. Paired iPhones, libraries
 
 ## The app shows an error number
 
-When the agent answers with an error, the app shows *Itemory Private Cloud didn't respond properly (error …)*. The number tells you what happened:
+When the agent answers with an error, the app shows *Days Past Private Cloud didn't respond properly (error …)*. The number tells you what happened:
 
 | Number | Meaning | Fix |
 | --- | --- | --- |
@@ -126,7 +126,7 @@ A photo whose thumbnail hasn't been made yet gets one the moment the app asks fo
 The agent also makes thumbnails ahead of time after each scan, up to the **Nightly thumbnail limit**. Right after the first scan of a large library, most thumbnails are therefore still missing. To catch up faster:
 
 - raise **Nightly thumbnail limit** in the app and run **Scan for new items**; generation starts again when the scan ends;
-- switch the [performance preset](configuration.md#performance-presets) to `performance` for the time being: change it in the app under **Itemory Private Cloud Settings → Resource Preset**, which raises concurrent tasks from 2 to 4; switch back after catching up.
+- switch the [performance preset](configuration.md#performance-presets) to `performance` for the time being: change it in the app under **Days Past Private Cloud Settings → Resource Preset**, which raises concurrent tasks from 2 to 4; switch back after catching up.
 
 **Logs** in the console shows a line `thumbnail pre-generation finished` after each round, with the number of thumbnails made and the reason it stopped: `done` (nothing is missing), `budget` (the nightly limit was reached) or `cache` (the cache is nearly full; raise **Private cloud cache limit**). See [Background thumbnails](configuration.md#background-thumbnails).
 
@@ -158,7 +158,7 @@ The agent recognises a Live Photo when the photo and its video are **in the same
 
 - both files were copied to the NAS. Some export and backup tools keep only the photo;
 - they weren't renamed differently or sorted into separate folders;
-- **Live Photo detection** is turned on in the app's *Itemory Private Cloud Settings*.
+- **Live Photo detection** is turned on in the app's *Days Past Private Cloud Settings*.
 
 After fixing the files, run **Scan for new items** in the app.
 
